@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль пользователя{% endblock %}
+
+{% block menu %}
+    {% if request.user == user_object %}
+<li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:change' user_object.pk %}">Редактировать профиль</a>
+</li>
+<li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:password_change' %}">Сменить пароль</a>
+</li>
+    {% endif %}
+{% endblock %}
+
+
+{% block content %}
+    <h1>Личная страница пользователя {{ user_object.get_full_name|default:user_object.username }}</h1>
+    {% if user_object.profile.avatar %}
+        <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
+    {% else %}
+    {% endif %}
+    <p>Имя пользователя: {{ user_object.username }}</p>
+
+    <h2 class="text-center clear">Файлы автора:</h2>
+    {% include 'partial/file_list.html' %}
+{% endblock %}
