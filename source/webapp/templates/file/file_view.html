@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block search %}
+    {% include 'partial/simple_search.html' %}
+{% endblock %}
+
+{% block content %}
+    <h1>Files</h1>
+
+<div class="card">
+    <div class="card-header">
+        Author:
+        {% if file.author %}
+        <a  class="card-subtitle fg-3" href="{% url 'accounts:detail' file.author.pk %}">{{ file.author }}</a>
+        {% else %}
+        <p class="card-subtitle fg-3"> Anonym </p>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <h4 class="card-title">{{ file.title }}</h4>
+        <p class="card-text fg-2"> {{ file.file }} </p>
+        <small class="fg-3">{{ file.created_at }}</small>
+    </div>
+    <div class="card-footer d-flex" style="margin-top: 25px">
+        {% if perms.webapp.change_files or file.author == request.user %}
+        <a role="button" href="{% url 'webapp:file_update' file.pk %}"
+           class="btn-solid theme-success me-5">Обновить</a>
+        {% endif %}
+        {% if perms.webapp.delete_files or file.author == request.user %}
+        <a role="button"
+           href="{% url 'webapp:file_delete' file.pk %}"
+           class="btn-solid theme-danger">Удалить</a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

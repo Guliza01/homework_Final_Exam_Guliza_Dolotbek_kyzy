@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}File delete{% endblock %}
+
+{% block content %}
+    <h1>Удаление файла</h1>
+    <div class="card">
+        <div class="card-body">
+            <p>Вы действительно хотите удалить статью "{{ file.title }}"?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn-solid theme-danger">Да</button>
+            </form>
+            <a href="{% url 'webapp:file_view' file.pk %}" class="btn-solid theme-success">Нет</a>
+        </div>
+    </div>
+{% endblock %}

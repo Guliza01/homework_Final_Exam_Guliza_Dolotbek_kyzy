@@ -31,11 +31,11 @@
                     <li class="nav-item">
                         <a class="nav-link active" aria-current="page" href="{% url 'webapp:file_list' %}">Домой</a>
                     </li>
-                {% if request.user.is_authenticated %}
+
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'webapp:file_create' %}">Создать файл</a>
                     </li>
-                {% endif %}
+
                     {% block menu %}{% endblock %}
                 </ul>
                 {% block search %}{% endblock %}

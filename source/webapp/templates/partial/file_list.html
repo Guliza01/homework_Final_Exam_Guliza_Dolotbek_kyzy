@@ -12,19 +12,17 @@
                     <div class="card-header">
                         Author:
                         {% if file.author %}
-                            <a  class="card-subtitle fg-3" href="#">{{ file.author }}</a>
+                            <a  class="card-subtitle fg-3" href="{% url 'accounts:detail' file.author.pk %}">{{ file.author }}</a>
                         {% else %}
                             <p class="card-subtitle fg-3"> Anonym </p>
                         {% endif %}
                     </div>
                     <div class="card-body">
-                        <h4 class="card-title">{{ file.title }}</h4>
+                        <h4 class="card-title">
+                            <a href="{% url 'webapp:file_view' file.pk %}" >{{ file.title }}</a>
+                        </h4>
                         <p class="card-text fg-2"> {{ file.file }} </p>
                         <small class="fg-3">{{ file.created_at }}</small>
-                        <div>
-                            <a href="{% url 'webapp:file_view' file.pk %}" class="btn-solid theme-primary">Подробнее</a>
-                        </div>
-                        div
                     </div>
                 </div>
 
