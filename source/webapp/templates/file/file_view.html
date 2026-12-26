@@ -18,7 +18,8 @@
     </div>
     <div class="card-body">
         <h4 class="card-title">{{ file.title }}</h4>
-        <p class="card-text fg-2"> {{ file.file }} </p>
+        <p class="card-text">Доступ: {{ file.get_visibility_display }}</p>
+        <a href="{% url 'webapp:file_download' file.pk %}">Скачать файл</a>
         <small class="fg-3">{{ file.created_at }}</small>
     </div>
     <div class="card-footer d-flex" style="margin-top: 25px">

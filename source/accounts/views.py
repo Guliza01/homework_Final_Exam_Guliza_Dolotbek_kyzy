@@ -8,6 +8,8 @@ from django.urls import reverse
 from django.views.generic import CreateView, DetailView, UpdateView
 from accounts.forms import MyUserCreationForm, UserChangeForm, ProfileForm, PasswordChangeForm
 from accounts.models import Profile
+from webapp.models import Files
+from django.db.models import Q
 
 
 class UserDetailView(DetailView):
@@ -19,7 +21,19 @@ class UserDetailView(DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        files = self.object.files.order_by('-created_at')
+        files = self.object.files.all()
+
+        can_view_all = (
+            self.request.user.is_authenticated
+            and self.request.user.has_perm("webapp.view_files")
+        )
+
+        if self.request.user != self.object and not can_view_all:
+            files = files.filter(
+                visibility=Files.Visibility.PUBLIC
+            )
+
+        files = files.order_by('-created_at')
         paginator = Paginator(files, self.paginate_related_by, orphans=self.paginate_related_orphans)
         page_number = self.request.GET.get('page', 1)
         page = paginator.get_page(page_number)

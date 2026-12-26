@@ -21,12 +21,17 @@
                         <h4 class="card-title">
                             <a href="{% url 'webapp:file_view' file.pk %}" >{{ file.title }}</a>
                         </h4>
-                        <p class="card-text fg-2"> {{ file.file }} </p>
+                        <p class="card-text">Доступ: {{ file.get_visibility_display }}</p>
+                        <a href="{% url 'webapp:file_download' file.pk %}">
+                            Скачать файл
+                        </a>
                         <small class="fg-3">{{ file.created_at }}</small>
                     </div>
                 </div>
 
             </div>
+        {% empty %}
+            <p>Файлов пока нет.</p>
         {% endfor %}
     </div>
 
