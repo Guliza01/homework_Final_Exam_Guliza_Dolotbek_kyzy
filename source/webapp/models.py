@@ -1,3 +1,12 @@
 from django.db import models
+from django.contrib.auth import get_user_model
 
-# Create your models here.
+
+class Files(models.Model):
+    author = models.ForeignKey(get_user_model(), related_name="files", on_delete=models.CASCADE, blank=True, null=True)
+    title = models.CharField(max_length=500, blank=False, null=False)
+    file = models.FileField(upload_to="uploads/", verbose_name="Файл")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.author} - {self.title}'
