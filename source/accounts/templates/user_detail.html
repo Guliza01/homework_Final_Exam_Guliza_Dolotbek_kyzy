@@ -5,10 +5,10 @@
 {% block menu %}
     {% if request.user == user_object %}
 <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:change' user_object.pk %}">Редактировать профиль</a>
+    <a class="nav-link" href="{% url 'accounts:change' user_object.pk %}">Редактировать профиль</a>
 </li>
 <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:password_change' %}">Сменить пароль</a>
+    <a class="nav-link" href="{% url 'accounts:password_change' %}">Сменить пароль</a>
 </li>
     {% endif %}
 {% endblock %}
@@ -19,6 +19,7 @@
     {% if user_object.profile.avatar %}
         <img class="avatar" src="{{ user_object.profile.avatar.url }}" width="250" height="250" alt="user picture">
     {% else %}
+        <img src="/media/картинка_заглушка.jpg" width="250" height="250" class="img-fluid rounded-start" alt="Фото товара отсутствует">
     {% endif %}
     <p>Имя пользователя: {{ user_object.username }}</p>
 

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block search %}
+    {% include 'partial/simple_search.html' %}
+{% endblock %}
+
+{% block content %}
+    <h1>Files</h1>
+
+{% include 'partial/file_list.html' %}
+
+{% endblock %}
