@@ -5,7 +5,7 @@
 {% endblock %}
 
 {% block content %}
-    <h1>Files</h1>
+<h1>Files</h1>
 
 <div class="card">
     <div class="card-header">
@@ -34,5 +34,32 @@
         {% endif %}
     </div>
 </div>
+<br>
+{% if file.author == request.user or perms.webapp.change_files %}
+    <h3>Пользователи, имеющие приватный доступ к файлу:</h3>
+    <div class="fw-semibold fs-lg" id="allowed-users-list">
+    {% for allowed_user in allowed_users %}
+        <span class="allowed-user" data-user-id="{{ allowed_user.pk }}">
+            <a href="#">{{ allowed_user }}</a>
+            <button type="button" class="remove-user" data-url="{% url 'api:allowed_user_delete' file.pk allowed_user.pk %}">Удалить</button>
+            {% if not forloop.last %}, {% endif %}
+        </span>
+    {% empty %}
+        <p id="empty-users">Таких пока нет</p>
+    {% endfor %}
+    </div>
+
+    <form id="allowed-user-form" data-url="#" class="vstack gap-3 mt-5" data-bs-validate novalidate>
+        <div class="form-field flex-1">
+            <label for="fieldValidateUser" class="form-label">Для добавления пользователя</label>
+            <input type="text" name="username" class="form-control" id="fieldValidateUser" required>
+            <div class="invalid-feedback">Введите имя пользователя.</div>
+            <div class="valid-feedback">Отправлено</div>
+            <p id="allowed-user-error" class="fg-danger"></p>
+        </div>
+
+        <button class="btn-solid theme-primary align-self-start" type="submit">Добавить</button>
+    </form>
+{% endif %}
 
 {% endblock %}
