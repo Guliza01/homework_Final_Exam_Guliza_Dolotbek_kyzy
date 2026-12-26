@@ -11,6 +11,7 @@ from webapp.models import Files
 from django.db.models import Q
 
 
+
 def can_view_file(user, file):
     if file.visibility == Files.Visibility.PUBLIC:
         return True
@@ -86,6 +87,11 @@ class FilesDetailView(DetailView):
         if not can_view_file(self.request.user, file):
             raise Http404
         return file
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['allowed_users'] = self.object.allowed_users.all()
+        return context
 
 
 class FilesCreateView(CreateView):
