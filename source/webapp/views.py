@@ -11,6 +11,34 @@ from webapp.models import Files
 from django.db.models import Q
 
 
+def can_view_file(user, file):
+    if file.visibility == Files.Visibility.PUBLIC:
+        return True
+    if not user.is_authenticated:
+        return False
+    return file.author_id == user.id or user.has_perm("webapp.view_files")
+
+
+class FilesAvailableView(LoginRequiredMixin, ListView):
+    model = Files
+    context_object_name = "files"
+    template_name = "file/available.html"
+    paginate_by = 10
+    ordering = ["-created_at"]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.has_perm("webapp.view_files"):
+            return Files.objects.all().order_by("-created_at")
+        return Files.objects.filter(Q(visibility=Files.Visibility.PUBLIC)| Q(author=user)).order_by("-created_at")
+
+class FilesDownloadView(View):
+    def get(self, request, pk):
+        file = Files.objects.filter(pk=pk).first()
+        if file is None or not can_view_file(request.user, file):
+            raise Http404
+        return FileResponse(file.file.open("rb"), as_attachment=True, filename=Path(file.file.name).name,)
+
 
 class FilesListView(ListView):
     model = Files
@@ -47,10 +75,17 @@ class FilesListView(ListView):
         return queryset
 
 
+
 class FilesDetailView(DetailView):
     model = Files
     context_object_name = 'file'
     template_name = 'file/file_view.html'
+
+    def get_object(self, queryset=None):
+        file = super().get_object(queryset)
+        if not can_view_file(self.request.user, file):
+            raise Http404
+        return file
 
 
 class FilesCreateView(CreateView):
