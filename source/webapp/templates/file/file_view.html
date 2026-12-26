@@ -40,7 +40,7 @@
     <div class="fw-semibold fs-lg" id="allowed-users-list">
     {% for allowed_user in allowed_users %}
         <span class="allowed-user" data-user-id="{{ allowed_user.pk }}">
-            <a href="#">{{ allowed_user }}</a>
+            <a href="{% url 'accounts:detail' allowed_user.pk %}">{{ allowed_user }}</a>
             <button type="button" class="remove-user" data-url="{% url 'api:allowed_user_delete' file.pk allowed_user.pk %}">Удалить</button>
             {% if not forloop.last %}, {% endif %}
         </span>
@@ -49,7 +49,7 @@
     {% endfor %}
     </div>
 
-    <form id="allowed-user-form" data-url="#" class="vstack gap-3 mt-5" data-bs-validate novalidate>
+    <form id="allowed-user-form" data-url="{% url 'api:allowed_users' file.pk %}" class="vstack gap-3 mt-5" data-bs-validate novalidate>
         <div class="form-field flex-1">
             <label for="fieldValidateUser" class="form-label">Для добавления пользователя</label>
             <input type="text" name="username" class="form-control" id="fieldValidateUser" required>
