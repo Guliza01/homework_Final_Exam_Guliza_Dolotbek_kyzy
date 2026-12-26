@@ -1,11 +1,16 @@
-from django.shortcuts import render
+from pathlib import Path
+from django.http import FileResponse,Http404, HttpResponse,HttpResponseNotAllowed
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from urllib.parse import urlencode
 from django.urls import reverse, reverse_lazy
 from webapp.forms import SimpleSearchForm, FilesForm
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from webapp.models import Files
+from django.db.models import Q
+
+
 
 class FilesListView(ListView):
     model = Files
@@ -36,7 +41,7 @@ class FilesListView(ListView):
         return context
 
     def get_queryset(self):
-        queryset = super().get_queryset()
+        queryset = super().get_queryset().filter(visibility=Files.Visibility.PUBLIC)
         if self.search_value:
             queryset = queryset.filter(title__icontains=self.search_value)
         return queryset
@@ -53,31 +58,51 @@ class FilesCreateView(CreateView):
     form_class = FilesForm
     template_name = 'file/file_create.html'
 
-    def get_success_url(self):
-        return reverse('webapp:file_view', kwargs={'pk': self.object.pk})
-
-
-class FilesUpdateView(PermissionRequiredMixin, UpdateView):
-    model = Files
-    form_class = FilesForm
-    template_name = 'file/file_update.html'
-    permission_required = 'webapp.change_files'
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
 
     def form_valid(self, form):
-        form.instance.author = self.request.user
+        if self.request.user.is_authenticated:
+            form.instance.author = self.request.user
+        else:
+            form.instance.author = None
+            form.instance.visibility = Files.Visibility.PUBLIC
         return super().form_valid(form)
 
     def get_success_url(self):
         return reverse('webapp:file_view', kwargs={'pk': self.object.pk})
 
 
-class FilesDeleteView(PermissionRequiredMixin, DeleteView):
+class FilesUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
+    model = Files
+    form_class = FilesForm
+    template_name = 'file/file_update.html'
+
+    def test_func(self):
+        file = self.get_object()
+        user = self.request.user
+        is_author = (file.author_id is not None and file.author_id == user.id)
+        has_permission = user.has_perm("webapp.change_files")
+        return is_author or has_permission
+
+    def get_success_url(self):
+        return reverse('webapp:file_view', kwargs={'pk': self.object.pk})
+
+
+class FilesDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
     model = Files
     context_object_name = 'file'
     success_url = reverse_lazy('webapp:file_list')
     template_name = 'file/file_delete.html'
-    permission_required = 'webapp.delete_files'
 
+    def test_func(self):
+        file = self.get_object()
+        user = self.request.user
+        is_author = (file.author_id is not None and file.author_id == user.id)
+        has_permission = user.has_perm("webapp.delete_files")
+        return is_author or has_permission
 
 @ensure_csrf_cookie
 def get_token_view(request, *args, **kwargs):
