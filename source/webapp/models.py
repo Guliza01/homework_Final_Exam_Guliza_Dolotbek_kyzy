@@ -15,6 +15,7 @@ class Files(models.Model):
     visibility = models.CharField( max_length=20,choices=Visibility.choices,
         default=Visibility.PUBLIC,
         verbose_name="Общий доступ",)
+    allowed_users = models.ManyToManyField(get_user_model(), related_name="shared_files", blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
