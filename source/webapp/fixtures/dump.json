@@ -1,0 +1,185 @@
+[
+{
+  "model": "webapp.files",
+  "pk": 5,
+  "fields": {
+    "author": 2,
+    "title": "Simplex",
+    "file": "uploads/Симплексная_задача_с_решением_8sbvnGw.docx",
+    "visibility": "private",
+    "created_at": "2026-12-26T07:53:41.557Z",
+    "allowed_users": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 6,
+  "fields": {
+    "author": 1,
+    "title": "кккк",
+    "file": "uploads/СРС_Защита_Информации_1.docx",
+    "visibility": "public",
+    "created_at": "2026-12-26T08:21:45.868Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 7,
+  "fields": {
+    "author": null,
+    "title": "wwwwwww",
+    "file": "uploads/СРС_Защита_Информации_1_gI38UuG.docx",
+    "visibility": "public",
+    "created_at": "2026-12-26T08:26:10.288Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 8,
+  "fields": {
+    "author": null,
+    "title": "лл",
+    "file": "uploads/СРС_Защита_Информации_1_EmZ163R.docx",
+    "visibility": "public",
+    "created_at": "2026-12-26T09:15:22.973Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 9,
+  "fields": {
+    "author": null,
+    "title": "ггггг",
+    "file": "uploads/СРС_Защита_Информации_1_IdSFHtx.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T09:15:40.392Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 10,
+  "fields": {
+    "author": null,
+    "title": "ввввв",
+    "file": "uploads/СРС_Защита_Информации_Rh5jgoW.docx",
+    "visibility": "public",
+    "created_at": "2026-12-26T09:53:29.271Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 11,
+  "fields": {
+    "author": null,
+    "title": "ЙЙЙЙЙ",
+    "file": "uploads/СРС_Защита_Информации_vpRNqoI.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T09:53:50.428Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 12,
+  "fields": {
+    "author": null,
+    "title": "QQQQQQQQQQQQQ",
+    "file": "uploads/СРС_Защита_Информации_1_IBT87J7.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T09:56:21.407Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 13,
+  "fields": {
+    "author": null,
+    "title": "WER",
+    "file": "uploads/СРС_Защита_Информации_1_WnBo3RV.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T10:13:14.874Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 14,
+  "fields": {
+    "author": null,
+    "title": "ERRR",
+    "file": "uploads/СРС_Защита_Информации_RtjvPuj.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T10:14:29.712Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 15,
+  "fields": {
+    "author": 1,
+    "title": "ууууууууууууууууууууу",
+    "file": "uploads/СРС_Защита_Информации_1_8YNrdjw.docx",
+    "visibility": "hidden",
+    "created_at": "2026-12-26T10:18:02.890Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "webapp.files",
+  "pk": 16,
+  "fields": {
+    "author": 1,
+    "title": "HEELL",
+    "file": "uploads/СРС_по_электронике_1.docx",
+    "visibility": "private",
+    "created_at": "2026-12-26T10:19:23.255Z",
+    "allowed_users": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$d16d7hbkMPNMSY25EBJifA$owHpdddcIRwCnXP9Vgj1WQHDtcSe4biLLDeGrG4sxv8=",
+    "last_login": "2026-12-26T12:11:43.013Z",
+    "is_superuser": false,
+    "username": "user1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-26T07:16:31Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$YbyNO3vaLM5PgGunaf0gcj$VUCywle+hITeqf5pz3g716jmlJJPJYr2vpnaRqCGSAw=",
+    "last_login": "2026-12-26T12:35:55.868Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-26T07:40:55Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
