@@ -41,7 +41,7 @@
     {% for allowed_user in allowed_users %}
         <span class="allowed-user" data-user-id="{{ allowed_user.pk }}">
             <a href="{% url 'accounts:detail' allowed_user.pk %}">{{ allowed_user }}</a>
-            <button type="button" class="remove-user" data-url="{% url 'api:allowed_user_delete' file.pk allowed_user.pk %}">Удалить</button>
+            <button type="button" class="remove-user btn-solid theme-danger" data-url="{% url 'api:allowed_user_delete' file.pk allowed_user.pk %}">Удалить</button>
             {% if not forloop.last %}, {% endif %}
         </span>
     {% empty %}
