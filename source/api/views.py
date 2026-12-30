@@ -42,3 +42,5 @@ class AllowedUserDeleteView(APIView):
         user = get_object_or_404(User, pk=user_id)
         file.allowed_users.remove(user)
         return Response(status=HTTPStatus.NO_CONTENT)
+
+

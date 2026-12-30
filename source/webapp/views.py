@@ -1,5 +1,5 @@
 from pathlib import Path
-from django.http import FileResponse,Http404, HttpResponse,HttpResponseNotAllowed
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseNotAllowed
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -9,7 +9,8 @@ from webapp.forms import SimpleSearchForm, FilesForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from webapp.models import Files
 from django.db.models import Q
-
+import uuid
+from django.shortcuts import get_object_or_404, render
 
 
 def can_view_file(user, file):
@@ -31,14 +32,15 @@ class FilesAvailableView(LoginRequiredMixin, ListView):
         user = self.request.user
         if user.has_perm("webapp.view_files"):
             return Files.objects.all().order_by("-created_at")
-        return Files.objects.filter(Q(visibility=Files.Visibility.PUBLIC)| Q(author=user)).order_by("-created_at")
+        return Files.objects.filter(Q(visibility=Files.Visibility.PUBLIC) | Q(author=user)).order_by("-created_at")
+
 
 class FilesDownloadView(View):
     def get(self, request, pk):
         file = Files.objects.filter(pk=pk).first()
         if file is None or not can_view_file(request.user, file):
             raise Http404
-        return FileResponse(file.file.open("rb"), as_attachment=True, filename=Path(file.file.name).name,)
+        return FileResponse(file.file.open("rb"), as_attachment=True, filename=Path(file.file.name).name, )
 
 
 class FilesListView(ListView):
@@ -76,7 +78,6 @@ class FilesListView(ListView):
         return queryset
 
 
-
 class FilesDetailView(DetailView):
     model = Files
     context_object_name = 'file'
@@ -94,6 +95,11 @@ class FilesDetailView(DetailView):
         return context
 
 
+def file_detail_by_token(request, token):
+    file_obj = get_object_or_404(Files, token_url=token, visibility=Files.Visibility.LINK, )
+    return render(request, "file/file_view.html", {"file": file_obj, "allowed_users": file_obj.allowed_users.all()})
+
+
 class FilesCreateView(CreateView):
     model = Files
     form_class = FilesForm
@@ -105,11 +111,15 @@ class FilesCreateView(CreateView):
         return kwargs
 
     def form_valid(self, form):
+        obj = form.instance
         if self.request.user.is_authenticated:
-            form.instance.author = self.request.user
+            obj.author = self.request.user
+            if obj.visibility == Files.Visibility.LINK and not obj.token_url:
+                obj.token_url = uuid.uuid4()
         else:
-            form.instance.author = None
-            form.instance.visibility = Files.Visibility.PUBLIC
+            obj.author = None
+            obj.visibility = Files.Visibility.PUBLIC
+            obj.token_url = None
         return super().form_valid(form)
 
     def get_success_url(self):
@@ -128,6 +138,16 @@ class FilesUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
         has_permission = user.has_perm("webapp.change_files")
         return is_author or has_permission
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+    def form_valid(self, form):
+        if form.instance.visibility == Files.Visibility.LINK and not form.instance.token_url:
+            form.instance.token_url = uuid.uuid4()
+        return super().form_valid(form)
+
     def get_success_url(self):
         return reverse('webapp:file_view', kwargs={'pk': self.object.pk})
 
@@ -144,6 +164,7 @@ class FilesDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         is_author = (file.author_id is not None and file.author_id == user.id)
         has_permission = user.has_perm("webapp.delete_files")
         return is_author or has_permission
+
 
 @ensure_csrf_cookie
 def get_token_view(request, *args, **kwargs):
