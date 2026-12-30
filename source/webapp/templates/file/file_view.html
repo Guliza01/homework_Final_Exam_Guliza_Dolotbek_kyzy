@@ -19,6 +19,10 @@
     <div class="card-body">
         <h4 class="card-title">{{ file.title }}</h4>
         <p class="card-text">Доступ: {{ file.get_visibility_display }}</p>
+        {% if file.author == request.user and file.visibility == "link" and file.token_url %}
+            {% url 'webapp:file_detail_by_token' token=file.token_url as share_url %}
+            <p class="card-text">Ссылка:  <a href="{{ share_url }}">{{ share_url }}</a></p>
+        {% endif %}
         <a href="{% url 'webapp:file_download' file.pk %}">Скачать файл</a>
         <small class="fg-3">{{ file.created_at }}</small>
     </div>
