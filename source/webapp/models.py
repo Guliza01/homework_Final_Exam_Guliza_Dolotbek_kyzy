@@ -16,7 +16,7 @@ class Files(models.Model):
         default=Visibility.PUBLIC,
         verbose_name="Общий доступ",)
     allowed_users = models.ManyToManyField(get_user_model(), related_name="shared_files", blank=True)
-    token_url = models.UUIDField(null=True, blank=True, editable = False, verbose_name="Токен ссылка")
+    token_url = models.UUIDField(null=True, blank=True, unique=True, editable = False, verbose_name="Токен ссылка")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
